@@ -1,0 +1,14 @@
+0.7
+2020.2
+Jun 16 2026
+11:12:08
+/home/huyle/Project_intern/CPU_RISC_Simple/CPU_RISC_Simple.sim/sim_1/behav/xsim/glbl.v,1773749341,verilog,,,,glbl,,,,,,,,
+/home/huyle/Project_intern/CPU_RISC_Simple/CPU_RISC_Simple.srcs/sim_1/new/tb_cpu_risc.v,1796660277,verilog,,,,tb_cpu_risc,,,../../../../../../../../tools/2026.1/data/rsb/busdef,,,,,
+/home/huyle/Project_intern/CPU_RISC_Simple/CPU_RISC_Simple.srcs/sources_1/new/ALU_unit.v,1796660643,verilog,,/home/huyle/Project_intern/CPU_RISC_Simple/CPU_RISC_Simple.srcs/sources_1/new/Risc_top_mod.v,,ALU_unit,,,../../../../../../../../tools/2026.1/data/rsb/busdef,,,,,
+/home/huyle/Project_intern/CPU_RISC_Simple/CPU_RISC_Simple.srcs/sources_1/new/Risc_top_mod.v,1796825064,verilog,,/home/huyle/Project_intern/CPU_RISC_Simple/CPU_RISC_Simple.srcs/sources_1/new/control_unit.v,,Risc_top_mod,,,../../../../../../../../tools/2026.1/data/rsb/busdef,,,,,
+/home/huyle/Project_intern/CPU_RISC_Simple/CPU_RISC_Simple.srcs/sources_1/new/control_unit.v,1796660586,verilog,,/home/huyle/Project_intern/CPU_RISC_Simple/CPU_RISC_Simple.srcs/sources_1/new/data_mem.v,,control_unit,,,../../../../../../../../tools/2026.1/data/rsb/busdef,,,,,
+/home/huyle/Project_intern/CPU_RISC_Simple/CPU_RISC_Simple.srcs/sources_1/new/data_mem.v,1796660020,verilog,,/home/huyle/Project_intern/CPU_RISC_Simple/CPU_RISC_Simple.srcs/sources_1/new/imm_generator.v,,data_mem,,,../../../../../../../../tools/2026.1/data/rsb/busdef,,,,,
+/home/huyle/Project_intern/CPU_RISC_Simple/CPU_RISC_Simple.srcs/sources_1/new/imm_generator.v,1796659921,verilog,,/home/huyle/Project_intern/CPU_RISC_Simple/CPU_RISC_Simple.srcs/sources_1/new/instruction_mem.v,,imm_generator,,,../../../../../../../../tools/2026.1/data/rsb/busdef,,,,,
+/home/huyle/Project_intern/CPU_RISC_Simple/CPU_RISC_Simple.srcs/sources_1/new/instruction_mem.v,1796661571,verilog,,/home/huyle/Project_intern/CPU_RISC_Simple/CPU_RISC_Simple.srcs/sources_1/new/program_counter.v,,instruction_mem,,,../../../../../../../../tools/2026.1/data/rsb/busdef,,,,,
+/home/huyle/Project_intern/CPU_RISC_Simple/CPU_RISC_Simple.srcs/sources_1/new/program_counter.v,1796661458,verilog,,/home/huyle/Project_intern/CPU_RISC_Simple/CPU_RISC_Simple.srcs/sources_1/new/register_file.v,,program_counter,,,../../../../../../../../tools/2026.1/data/rsb/busdef,,,,,
+/home/huyle/Project_intern/CPU_RISC_Simple/CPU_RISC_Simple.srcs/sources_1/new/register_file.v,1796659899,verilog,,/home/huyle/Project_intern/CPU_RISC_Simple/CPU_RISC_Simple.srcs/sim_1/new/tb_cpu_risc.v,,register_file,,,../../../../../../../../tools/2026.1/data/rsb/busdef,,,,,
