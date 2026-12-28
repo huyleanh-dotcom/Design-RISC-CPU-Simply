@@ -19,10 +19,9 @@
 // 
 //////////////////////////////////////////////////////////////////////////////////
 
-`timescale 1ns / 1ps
 
 module instruction_mem (
-    input  wire [31:0] addr,
+    input  wire [5:0] word_addr,
     output wire [31:0] instr
 );
     reg [31:0] rom [0:63];
@@ -36,6 +35,7 @@ module instruction_mem (
         // 0x14: beq  x3, x4, +8
         // 0x18: addi x5, x0, 99
         // 0x1C: sub  x6, x2, x1
+        // 0x20 : mul x6,x6.x2
         rom[0] = 32'h00500093;
         rom[1] = 32'h00C00113;
         rom[2] = 32'h002081B3;
@@ -44,7 +44,8 @@ module instruction_mem (
         rom[5] = 32'h00418463;
         rom[6] = 32'h06300293;
         rom[7] = 32'h40110333;
+        rom[8] = 32'h02230333;
     end
 
-    assign instr = rom[addr[7:2]];
+    assign instr = rom[word_addr];
 endmodule

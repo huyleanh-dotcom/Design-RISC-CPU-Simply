@@ -1,24 +1,4 @@
 `timescale 1ns / 1ps
-//////////////////////////////////////////////////////////////////////////////////
-// Company: 
-// Engineer: 
-// 
-// Create Date: 12/07/2026 01:59:52 PM
-// Design Name: 
-// Module Name: ALU_unit
-// Project Name: 
-// Target Devices: 
-// Tool Versions: 
-// Description: 
-// 
-// Dependencies: 
-// 
-// Revision:
-// Revision 0.01 - File Created
-// Additional Comments:
-// 
-//////////////////////////////////////////////////////////////////////////////////
-
 
 module Risc_top_mod (
     input  wire        clk,
@@ -47,47 +27,64 @@ module Risc_top_mod (
                         (result_src == 2'b10) ? pc_plus4 : alu_result;
 
     program_counter u_pc (
-        .clk(clk), .rst(rst),
-        .pc_next(pc_next), .pc_current(pc_current)
+        .clk        (clk),
+        .rst        (rst),
+        .pc_next    (pc_next),
+        .pc_current (pc_current)
     );
 
 instruction_mem u_imem (
-    .addr (pc_current),
-    .instr(instr)            // trả về .instr, không dùng .read_data
+    .word_addr(pc_current[7:2]),
+    .instr    (instr)
 );
 
     control_unit u_ctrl (
-        .opcode(instr[6:0]), .funct3(instr[14:12]),
-        .funct7_5(instr[30]), .funct7_0(instr[25]),
-        .reg_write(reg_write), .imm_src(imm_src), .alu_src(alu_src),
-        .mem_write(mem_write), .result_src(result_src),
-        .branch(branch), .jump(jump), .alu_control(alu_control)
+        .opcode      (instr[6:0]),
+        .funct3      (instr[14:12]),
+        .funct7_5    (instr[30]),
+        .funct7_0    (instr[25]),
+        .reg_write   (reg_write),
+        .imm_src     (imm_src),
+        .alu_src     (alu_src),
+        .mem_write   (mem_write),
+        .result_src  (result_src),
+        .branch      (branch),
+        .jump        (jump),
+        .alu_control (alu_control)
     );
 
-  register_file u_regfile (
-    .clk        (clk),
-    .rst        (rst),
-    .rs1_addr   (instr[19:15]),   
-    .rs2_addr   (instr[24:20]),  
-    .rd_addr    (instr[11:7]),  
-    .reg_write  (reg_write),     
-    .write_data (write_data),
-    .rs1_data   (rs1_data),    
-    .rs2_data   (rs2_data)      
-);
+    register_file u_regfile (
+        .clk        (clk),
+        .rst        (rst),
+        .rs1_addr   (instr[19:15]),
+        .rs2_addr   (instr[24:20]),
+        .rd_addr    (instr[11:7]),
+        .reg_write  (reg_write),
+        .write_data (write_data),
+        .rs1_data   (rs1_data),
+        .rs2_data   (rs2_data)
+    );
+
     imm_generator u_immgen (
-        .instr(instr), .imm_src(imm_src), .imm_ext(imm_ext)
+        .instr   (instr[31:7]),
+        .imm_src (imm_src),
+        .imm_ext (imm_ext)
     );
 
     ALU_unit u_alu (
-        .in_a(rs1_data), .in_b(src_b),
-        .alu_control(alu_control),
-        .result(alu_result), .zero(zero)
+        .in_a        (rs1_data),
+        .in_b        (src_b),
+        .alu_control (alu_control),
+        .result      (alu_result),
+        .zero        (zero)
     );
 
     data_mem u_dmem (
-        .clk(clk), .mem_write(mem_write),
-        .addr(alu_result), .write_data(rs2_data),
-        .read_data(dmem_read_data)
+        .clk        (clk),
+        .mem_write  (mem_write),
+        .word_addr  (alu_result[7:2]),
+        .write_data (rs2_data),
+        .read_data  (dmem_read_data)
     );
+
 endmodule
