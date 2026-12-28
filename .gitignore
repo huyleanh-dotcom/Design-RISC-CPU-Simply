@@ -1,0 +1,44 @@
+# ==========================================
+# Xilinx / AMD Vivado generated & temp files
+# ==========================================
+
+# Simulation, synthesis, implementation & IP cache
+*.sim/
+*.runs/
+*.cache/
+*.gen/
+*.hw/
+*.ip_user_files/
+*.tmp/
+.Xil/
+
+# Project & backup / journal / log files
+*.xpr
+*.srcs/sources_1/imports/
+vivado*.log
+vivado*.jou
+vivado*.str
+elaborate.log
+simulate.log
+xvlog.log
+xelab.log
+*.pb
+*.wdb
+*.wcfg
+*.vcd
+*.bit
+*.bin
+*.ltx
+*.mmi
+*.dcp
+*.rpx
+*.rpt
+
+# Backup & temporary editor / OS files
+*.bak
+*.backup*
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
