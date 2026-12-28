@@ -1,9 +1,8 @@
-```gitignore
 # ==========================================
-# Xilinx / AMD Vivado
+# Xilinx / AMD Vivado generated & temp files
 # ==========================================
 
-# Vivado generated directories
+# Simulation, synthesis, implementation & IP cache
 *.sim/
 *.runs/
 *.cache/
@@ -13,19 +12,20 @@
 *.tmp/
 .Xil/
 
-# Vivado project files
+# Project & backup / journal / log files
 *.xpr
-*.jou
-*.log
-*.str
+*.srcs/sources_1/imports/
+vivado*.log
+vivado*.jou
+vivado*.str
+elaborate.log
+simulate.log
+xvlog.log
+xelab.log
 *.pb
-
-# Simulation output
 *.wdb
 *.wcfg
 *.vcd
-
-# FPGA generated output
 *.bit
 *.bin
 *.ltx
@@ -34,10 +34,7 @@
 *.rpx
 *.rpt
 
-# Imported files / generated source
-*.srcs/sources_1/imports/
-
-# Backup / temporary
+# Backup & temporary editor / OS files
 *.bak
 *.backup*
 *.swp
@@ -45,11 +42,3 @@
 *~
 .DS_Store
 Thumbs.db
-
-# ==========================================
-# Python / IDE
-# ==========================================
-__pycache__/
-*.pyc
-.vscode/
-.idea/

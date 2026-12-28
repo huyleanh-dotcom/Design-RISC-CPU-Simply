@@ -1,0 +1,5 @@
+Time resolution is 1 ps
+PC = 0000002c | x1 = 5 | x2 = 12 | x3 = 17 | x4 = 17 | x6 = 84
+FAIL: Ket qua sai!
+$finish called at time : 112 ns : File "/home/huyle/Project_intern/CPU_RISC_Simple/CPU_RISC_Simple.srcs/sim_1/new/tb_cpu_risc.v" Line 65
+INFO: xsimkernel Simulation Memory Usage: 352052 KB (Peak: 417588 KB), Simulation CPU Usage: 710 ms

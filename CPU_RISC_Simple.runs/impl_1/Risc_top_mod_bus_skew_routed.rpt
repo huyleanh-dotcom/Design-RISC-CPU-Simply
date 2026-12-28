@@ -1,0 +1,17 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
+| Date              : Tue Dec  8 00:28:27 2026
+| Host              : LAPTOP-59JJI2VA running 64-bit Ubuntu 24.04.5 LTS
+| Command           : report_bus_skew -warn_on_violation -file Risc_top_mod_bus_skew_routed.rpt -pb Risc_top_mod_bus_skew_routed.pb -rpx Risc_top_mod_bus_skew_routed.rpx
+| Design            : Risc_top_mod
+| Device            : xcu200-fsgd2104
+| Speed File        : -2  PRODUCTION 1.28 03-30-2022
+| Design State      : Routed
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Bus Skew Report
+
+No bus skew constraints
+
