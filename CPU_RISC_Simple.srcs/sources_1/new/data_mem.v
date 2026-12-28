@@ -22,7 +22,7 @@
 module data_mem (
     input  wire        clk,
     input  wire        mem_write,
-    input  wire [31:0] addr,
+    input  wire [5:0] word_addr,
     input  wire [31:0] write_data,
     output wire [31:0] read_data
 );
@@ -34,11 +34,11 @@ module data_mem (
             ram[i] = 32'b0;
     end
 
-    assign read_data = ram[addr[7:2]];
+    assign read_data = ram[word_addr];
 
     always @(posedge clk) begin
         if (mem_write)
-            ram[addr[7:2]] <= write_data;
+            ram[word_addr] <= write_data;
     end
 endmodule
 
