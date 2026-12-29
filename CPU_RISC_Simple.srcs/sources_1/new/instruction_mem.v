@@ -29,7 +29,7 @@ module instruction_mem
     reg [31:0] mem [0:63];
     integer i;
     initial begin
-       for(i =0 ; i< 64 ; i++) begin 
+       for(i =0 ; i< 64 ; i += 1) begin 
         mem[i]= 32'h00000013 ; //NOP 
         end
         $readmemh(HEX_FILE, mem);
