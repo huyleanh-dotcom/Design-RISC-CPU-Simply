@@ -1,1 +1,1 @@
-- Folder obj_dir is created to run by verilator tools . 
+- Firstly, project is created to make a skeleton for CPU running with single cycle to play an important base line comparing with result for pipelined CPU model
