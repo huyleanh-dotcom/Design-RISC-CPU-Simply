@@ -1,1 +1,1 @@
-CPU_RISC_SIMPLY
+- Folder obj_dir is created to run by verilator tools . 
