@@ -140,3 +140,7 @@ See Section 6.
 * Instruction and data memories are only 64 words, wrapping higher addresses.
 * Full register-file reset consumes extra flip-flops.
 * Testbenches are needed for forwarding, load-use, back-to-back `mul` dependencies, and jump flushes.
+## 8. Reference:
+1) https://studylib.net/doc/28054661/risc-v-instruction-set?utm_campaign=captcha_passed&p=4&ct=a60658e0fa%3Aa504686a37092957%3A635405655232debdf0c8790c502cea
+2) https://docs.riscv.org/reference/isa/_attachments/riscv-unprivileged.pdf, page 45.
+=> Reference is used to find method to change instruction into machine code to execute. 
