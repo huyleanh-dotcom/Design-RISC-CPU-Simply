@@ -26,7 +26,7 @@ module data_mem (
     input  wire [31:0] write_data,
     output wire [31:0] read_data
 );
-    reg [31:0] ram [0:63];
+  (* ram_style = "distributed" *) reg [31:0] ram [0:63]; // using LUT RAM to dip latency
     integer i;
 
     initial begin

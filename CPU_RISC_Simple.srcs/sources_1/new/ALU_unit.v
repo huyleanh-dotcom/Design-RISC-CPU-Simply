@@ -51,7 +51,7 @@ module ALU_unit (
             ALU_LDA: result = in_b;
             ALU_SUB: result = in_a - in_b;
             ALU_SLT: result = ($signed(in_a) < $signed(in_b)) ? 32'd1 : 32'd0;
-            ALU_MUL: result = in_a * in_b;
+            // ALU_MUL: is seperated into  mul_unit.v (due to many cycle)
             ALU_OR : result = in_a | in_b;
             default: result = in_a;
         endcase

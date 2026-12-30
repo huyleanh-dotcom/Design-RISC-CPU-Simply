@@ -1,62 +1,95 @@
 `timescale 1ns / 1ps
 
-module tb_cpu_risc();
-    reg         clk;
-    reg         rst;
-    wire [31:0] pc;
-    wire [31:0] alu_res;
+module tb_cpu_risc;
+    localparam [31:0] LAST_PC = 32'h0000004c;   // lenh cuoi cua program.hex
 
-    Risc_top_mod uut (
-        .clk    (clk),
-        .rst    (rst),
-        .pc     (pc),
-        .alu_res(alu_res)
-    );
+    reg clk = 0, rst = 0;
+    wire [31:0] pc, alu_res;
 
-    // Clock 100MHz (chu kỳ 10ns), cạnh lên tại 5, 15, 25...
-    initial clk = 0;
+    Risc_top_mod dut (.clk(clk), .rst(rst), .pc(pc), .alu_res(alu_res));
+
     always #5 clk = ~clk;
 
-    always @(posedge clk) begin
-        if (rst)
-            $display("t=%0t | PC=%h | instr=%h | reg_wr=%b | rd=%0d | wdata=%0d",
-                     $time, pc, uut.instr, uut.reg_write, uut.instr[11:7], uut.write_data);
+    // Theo doi PC va lenh di qua tung tang (chi dung de in, khong anh huong CPU)
+    reg        id_v = 0, ex_v = 0, mem_v = 0, wb_v = 0;
+    reg [31:0] id_p, ex_p, mem_p, wb_p;
+    reg [31:0] id_i, ex_i, mem_i, wb_i;
+
+    integer cycle = 0, instr_cnt = 0, stall_cnt = 0, flush_cnt = 0;
+    integer done_cycle = 0, errors = 0;
+
+    always @(posedge clk) if (rst) begin
+        cycle = cycle + 1;
+
+        // In lenh dang o tang WB
+        if (wb_v) begin
+            $display("cycle=%2d | t=%0t | PC=%h | instr=%h | reg_wr=%b | rd=%0d | wdata=%0d",
+                     cycle, $time, wb_p, wb_i,
+                     dut.mem_wb_write_data, dut.mem_wb_rd, dut.wb_write_data);
+            if (done_cycle == 0) begin
+                instr_cnt = instr_cnt + 1;
+                if (wb_p == LAST_PC) done_cycle = cycle;
+            end
+        end else
+            $display("cycle=%2d | t=%0t | --- bubble (chua co lenh o WB) ---", cycle, $time);
+
+        // Dem stall / flush trong pham vi chuong trinh
+        if (done_cycle == 0) begin
+            if (!dut.if_id_en)   stall_cnt = stall_cnt + 1;
+            if (dut.if_id_flush) flush_cnt = flush_cnt + 1;
+        end
+
+        // Dich thong tin theo pipeline
+        wb_v  <= mem_v;  wb_p  <= mem_p;  wb_i  <= mem_i;
+        mem_v <= ex_v && dut.id_ex_en && !dut.mem_pc_src;   mem_p <= ex_p;   mem_i <= ex_i;
+        if (dut.id_ex_en) begin
+            ex_v <= id_v && !dut.id_ex_flush;
+            ex_p <= id_p;    ex_i <= id_i;
+        end
+        if (dut.if_id_flush)
+            id_v <= 1'b0;
+        else if (dut.if_id_en) begin
+            id_v <= 1'b1;
+            id_p <= pc;
+            id_i <= dut.if_instr;
+        end
     end
 
+    task check(input [4:0] r, input [31:0] exp);
+        begin
+            if (dut.u_regfile.regs[r] !== exp) begin
+                errors = errors + 1;
+                $display("FAIL x%0d = %0d, mong doi %0d", r, dut.u_regfile.regs[r], exp);
+            end
+        end
+    endtask
+
     initial begin
-        rst = 0;            // reset tích cực mức thấp
-        #10;                // nhả reset lệch khỏi cạnh clock
-        rst = 1;
+        @(negedge clk) rst = 1;
 
-        // Chạy đủ để thực thi hết 20 lệnh (đến PC = 0x4c)
-        #240;
+        // Chay den khi lenh cuoi ghi xong, them 5 cycle NOP
+        while (done_cycle == 0 && cycle < 200) @(negedge clk);
+        repeat (5) @(negedge clk);
 
-        $display("Time = %t | PC = %h | x1 = %0d | x2 = %0d | x3 = %0d | x4 = %0d | x5 = %0d | x6 = %0d | x14 = %0d | x15 = %0d | x16 = %0d",
+        $display("Time = %0t | PC = %h | x1 = %0d | x2 = %0d | x3 = %0d | x4 = %0d | x5 = %0d | x6 = %0d | x14 = %0d | x15 = %0d | x16 = %0d",
                  $time, pc,
-                 uut.u_regfile.regs[1],
-                 uut.u_regfile.regs[2],
-                 uut.u_regfile.regs[3],
-                 uut.u_regfile.regs[4],
-                 uut.u_regfile.regs[5],
-                 uut.u_regfile.regs[6],
-                 uut.u_regfile.regs[14],
-                 uut.u_regfile.regs[15],
-                 uut.u_regfile.regs[16]);
+                 dut.u_regfile.regs[1],  dut.u_regfile.regs[2],  dut.u_regfile.regs[3],
+                 dut.u_regfile.regs[4],  dut.u_regfile.regs[5],  dut.u_regfile.regs[6],
+                 dut.u_regfile.regs[14], dut.u_regfile.regs[15], dut.u_regfile.regs[16]);
 
-        if (uut.u_regfile.regs[1]  === 32'd4096 &&
-            uut.u_regfile.regs[3]  === 32'd25   &&
-            uut.u_regfile.regs[4]  === 32'd35   &&
-            uut.u_regfile.regs[5]  === 32'd15   &&
-            uut.u_regfile.regs[6]  === 32'd150  &&
-            uut.u_regfile.regs[12] === 32'd150  &&
-            uut.u_regfile.regs[13] === 32'd47   &&
-            uut.u_regfile.regs[14] === 32'd99   &&
-            uut.u_regfile.regs[15] === 32'd0    &&
-            uut.u_regfile.regs[16] === 32'd146)
-            $display("PASS: CPU hoat dong chinh xac!");
-        else
-            $display("FAIL: Ket qua sai!");
+        check(1, 4096); check(2, 10);  check(3, 25);  check(4, 35);
+        check(5, 15);   check(6, 150); check(7, 3);   check(8, 47);
+        check(9, 44);   check(10, 1);  check(11, 0);  check(12, 150);
+        check(13, 47);  check(14, 99); check(15, 0);  check(16, 146);
 
+        $display("------------------------------------------------");
+        $display("So lenh da thuc thi      : %0d", instr_cnt);
+        $display("So cycle stall (load-use + mul): %0d", stall_cnt);
+        $display("So lan flush (nhay)      : %0d", flush_cnt);
+        $display("Cycle chay het chuong trinh: %0d", done_cycle);
+        $display("Tong cycle mo phong        : %0d", cycle);
+        if (done_cycle != 0 && errors == 0) $display("PASS: CPU hoat dong chinh xac!");
+        else                                $display("FAIL: %0d loi", errors);
         $finish;
     end
 endmodule

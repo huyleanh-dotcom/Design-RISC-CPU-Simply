@@ -21,7 +21,9 @@ void Vtb_cpu_risc___024root___eval_triggers__act(Vtb_cpu_risc___024root* vlSelf)
                                       & (~ (IData)(vlSelf->__Vtrigprevexpr___TOP__tb_cpu_risc__DOT__clk__0))) 
                                      | ((~ (IData)(vlSelf->tb_cpu_risc__DOT__rst)) 
                                         & (IData)(vlSelf->__Vtrigprevexpr___TOP__tb_cpu_risc__DOT__rst__0))));
-    vlSelf->__VactTriggered.set(2U, vlSelf->__VdlySched.awaitingCurrentTime());
+    vlSelf->__VactTriggered.set(2U, ((~ (IData)(vlSelf->tb_cpu_risc__DOT__clk)) 
+                                     & (IData)(vlSelf->__Vtrigprevexpr___TOP__tb_cpu_risc__DOT__clk__0)));
+    vlSelf->__VactTriggered.set(3U, vlSelf->__VdlySched.awaitingCurrentTime());
     vlSelf->__Vtrigprevexpr___TOP__tb_cpu_risc__DOT__clk__0 
         = vlSelf->tb_cpu_risc__DOT__clk;
     vlSelf->__Vtrigprevexpr___TOP__tb_cpu_risc__DOT__rst__0 

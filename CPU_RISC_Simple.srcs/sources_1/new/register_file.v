@@ -36,9 +36,12 @@ module register_file (
         for (i = 0; i < 32; i = i + 1)
             regs[i] = 32'b0;
     end
-
+/*
     assign rs1_data = (rs1_addr != 5'b0) ? regs[rs1_addr] : 32'b0;
     assign rs2_data = (rs2_addr != 5'b0) ? regs[rs2_addr] : 32'b0;
+*/
+assign rs1_data = (rs1_addr == 5'b0) ? 32'b0: (reg_write && (rd_addr == rs1_addr)) ? write_data : regs[rs1_addr];
+assign rs2_data = (rs2_addr == 5'b0) ? 32'b0 : (reg_write && (rd_addr == rs2_addr)) ? write_data : regs[rs2_addr];
 
     always @(posedge clk or negedge rst) begin
         if (!rst) begin
